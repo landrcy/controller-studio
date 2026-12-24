@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0e14'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%2338bdf8'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23e2e8f0'/%3E%3C/svg%3E"
+    />
+    <title>Pro Wireless Controller — 3D Hardware &amp; Electronics Dissection Studio</title>
+  </head>
+  <body class="studio-dark">
+    <div class="app-shell">
+      <canvas id="gl-canvas" aria-label="Interactive 3D Pro Wireless Gaming Controller Dissection"></canvas>
+
+      <div id="loader-overlay" class="loader-overlay">
+        <div class="loader-card">
+          <div class="loader-spinner"></div>
+          <span>Assembling Pro Wireless Controller &amp; Multilayer PCB…</span>
+        </div>
+      </div>
+
+      <header class="top-bar">
+        <div class="brand">
+          <div class="brand-row">
+            <a href="https://landrcy.github.io/3d-studio/" class="hub-link" title="Back to 3D Studio Showcase Hub">← All Models</a>
+            <span class="dot"></span>
+            <h1>PRO CONTROLLER X1</h1>
+            <span class="sub">Hall-Effect Gimbals · Adaptive Triggers · 34 Separating Hardware Parts</span>
+          </div>
+          <p class="hint">Interactive Electronics &amp; Mechatronics Dissection · Drag to orbit · Scroll to zoom · Space to pause orbit</p>
+        </div>
+
+        <div class="top-actions">
+          <div class="seg-group" role="group" aria-label="Lighting studio mode">
+            <button id="btn-dark" class="seg-btn active" type="button">Dark</button>
+            <button id="btn-light" class="seg-btn" type="button">Daylight</button>
+            <button id="btn-blueprint" class="seg-btn" type="button">Blueprint</button>
+          </div>
+          <button id="btn-spin" class="pill-btn active" type="button" title="Toggle Auto-Orbit (Space)">• Orbit</button>
+          <button id="btn-inspector-toggle" class="pill-btn active" type="button" title="Toggle Hardware Layers Panel">Parts</button>
+          <button id="btn-reset" class="pill-btn" type="button" title="Reset Camera &amp; State">Reset</button>
+        </div>
+      </header>
+
+      <aside id="inspector" class="inspector" aria-label="Hardware layers inspector">
+        <div class="inspector-head">
+          <div>
+            <h2>HARDWARE LAYERS</h2>
+            <p>Click a module to spotlight · Toggle visibility</p>
+          </div>
+          <button id="btn-clear-focus" class="mini-btn" type="button" hidden>Show All</button>
+        </div>
+
+        <ul class="layer-list">
+          <li class="layer-item" data-part="0">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #e2e8f0"></span>
+              <span class="layer-text">
+                <strong>Pearl-White Faceplate &amp; Trim</strong>
+                <small>Micro-textured ABS shell · Center dark inlay</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="1">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #38bdf8"></span>
+              <span class="layer-text">
+                <strong>Touchpad &amp; RGB Lightbar</strong>
+                <small>Capacitive glass-matte pad · Dual cyan optical pipes</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="2">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #94a3b8"></span>
+              <span class="layer-text">
+                <strong>Face Buttons &amp; D-Pad</strong>
+                <small>4 crystal resin caps · Sculpted D-pad · Silicone domes</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="3">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #64748b"></span>
+              <span class="layer-text">
+                <strong>Dual Hall-Effect Gimbals</strong>
+                <small>Rubberized thumbsticks · Titanium rings · Magnet cages</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="4">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #cbd5e1"></span>
+              <span class="layer-text">
+                <strong>Adaptive Triggers &amp; Gears</strong>
+                <small>Brushed titanium L1/R1/L2/R2 · Worm-gear tensioners</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="5">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #d4a33b"></span>
+              <span class="layer-text">
+                <strong>Gold-Trace Multilayer PCB</strong>
+                <small>Matte-black board · ARM SoC · IMU · USB-C · Flex ribbons</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="6">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #c97a3d"></span>
+              <span class="layer-text">
+                <strong>Haptic Actuators &amp; Li-Po Cell</strong>
+                <small>Voice-coil copper motors · Brass weights · 1560mAh pack</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+          <li class="layer-item" data-part="7">
+            <button class="layer-main" type="button">
+              <span class="swatch" style="background: #334155"></span>
+              <span class="layer-text">
+                <strong>Internal Frame &amp; Rear Shell</strong>
+                <small>Structural mid-chassis · Battery tray · Stippled rear grips</small>
+              </span>
+            </button>
+            <button class="vis-btn" type="button">On</button>
+          </li>
+        </ul>
+
+        <div class="detail-box">
+          <div id="detail-badge" class="detail-badge">PRO CONTROLLER X1 SPEC</div>
+          <p id="detail-copy">
+            Next-gen dual-tone wireless pro controller separating into 34 precision parts: matte pearl-white ABS shells, capacitive touchpad with cyan lightbar, magnetic Hall-effect joysticks, geared adaptive triggers, matte-black gold PCB, and dual voice-coil haptics.
+          </p>
+        </div>
+      </aside>
+
+      <footer class="dock">
+        <div class="dock-top">
+          <span id="state-readout" class="state-readout">Assembled Pro Controller · Matte Pearl ABS · Crystal Caps · Titanium Triggers</span>
+          <div class="presets" role="group" aria-label="View presets">
+            <button id="btn-assembled" class="preset-btn active" type="button">Assembled</button>
+            <button id="btn-pcb" class="preset-btn" type="button">PCB &amp; Chips</button>
+            <button id="btn-triggers" class="preset-btn" type="button">Adaptive Triggers</button>
+            <button id="btn-haptics" class="preset-btn" type="button">Haptics &amp; Sticks</button>
+            <button id="btn-explode" class="preset-btn" type="button">Explode All</button>
+          </div>
+        </div>
+
+        <div class="sliders-row">
+          <label class="slider-wrap" for="sl-explode">
+            <span class="sl-label">Explode</span>
+            <input id="sl-explode" type="range" min="0" max="100" value="0" />
+            <span id="val-explode" class="sl-val">0%</span>
+          </label>
+          <label class="slider-wrap" for="sl-trigger">
+            <span class="sl-label">Triggers</span>
+            <input id="sl-trigger" type="range" min="0" max="100" value="18" />
+            <span id="val-trigger" class="sl-val">18%</span>
+          </label>
+          <label class="slider-wrap" for="sl-rumble">
+            <span class="sl-label">Haptics</span>
+            <input id="sl-rumble" type="range" min="0" max="100" value="35" />
+            <span id="val-rumble" class="sl-val">35%</span>
+          </label>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
